@@ -1,0 +1,161 @@
+@font-face {
+  font-family: 'outfit';
+  src: url('fonts/Outfit-Regular.ttf');
+}
+
+*{
+  margin:0px;
+  padding:0px;
+  box-sizing: border-box;
+}
+
+body{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background-color: #000;
+  flex-direction: column;
+  font-family: 'outfit', sans-serif;
+}
+
+.slide-container{
+  width: 90%;
+  height: 500px;
+  position: relative;
+  max-width: 800px;
+  background-color: rgb(72, 72, 242);
+  border: 7px solid rgb(72, 72, 242);
+  border-radius: 15px;
+}
+
+/* .slide-container::after{
+  content: '';
+  position: absolute;
+  bottom: 0px;
+  left:0px;
+  width:100%;
+  height: 40px;
+  z-index: 2;
+} */
+
+h1{
+  text-align: center;
+  color: #fff;
+  font-size: 30px;
+  z-index: 1;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+.slides{
+  display: flex;
+  width: 100%;
+  height: calc(100% - 40px);
+  position: relative;
+  overflow-x: hidden;
+}  
+
+.slides img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  border-radius: 15px;
+  transition: all 0.5s ease;
+}
+.slides img:not(.active){
+  top: 0px;
+  left: -100%;
+}
+
+.slides img.active{
+  top: 0px;
+  left: 0px;
+}
+
+.prev-btn, .next-btn{
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  background-color: rgba(0,0,0,0.5);
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.prev-btn{
+  left: 10px;
+}
+
+.next-btn{
+  right: 10px;
+}
+
+.prev-btn:hover, .next-btn:hover{
+  background-color: rgba(0,0,0,0.9);
+}
+.prev-btn:active, .next-btn:active{
+  background-color: rgba(0,0,0,0.4);
+}
+
+.dots{
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+}
+
+.dot{
+  width: 12px;
+  height: 12px;
+  background-color: rgba(255,255,255,0.5);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.dot.active{
+  background-color: black;
+}
+
+@keyframes next1{
+  0%{
+    left:0;
+  }
+  100%{
+    left: 100%;
+  }
+}   
+@keyframes next2{
+  0%{
+    left:-100%;
+  }
+  100%{
+    left: 0%;
+  }
+}  
+
+@keyframes prev1{
+  0%{
+    left:0;
+  }
+  100%{
+    left: -100%;
+  }
+}
+@keyframes prev2{
+  0%{
+    left:100%;
+  }
+  100%{
+    left: 0%;
+  }
+}
